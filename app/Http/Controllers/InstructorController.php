@@ -134,4 +134,10 @@ class InstructorController extends Controller
         $user->delete();
         return redirect()->route('instructors.index')->with('success', 'Instructor and user account permanently removed.');
     }
+
+    private string $apiBase;
+    public function __construct()
+    {
+        $this->apiBase = config('app.api_base_url');
+    }
 }

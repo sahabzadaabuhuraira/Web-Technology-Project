@@ -133,4 +133,10 @@ class StudentController extends Controller
         $user->delete();
         return redirect()->route('students.index')->with('success', 'Student account removed.');
     }
+
+    private string $apiBase;
+    public function __construct()
+    {
+        $this->apiBase = config('app.api_base_url');
+    }
 }

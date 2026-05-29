@@ -96,4 +96,10 @@ class CourseController extends Controller
         $course->delete();
         return redirect()->route('courses.index')->with('success', 'Course removed successfully!');
     }
+
+    private string $apiBase;
+    public function __construct()
+    {
+        $this->apiBase = config('app.api_base_url');
+    }
 }
